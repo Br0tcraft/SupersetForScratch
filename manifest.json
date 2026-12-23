@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "version": "0.1.0",
+  "description": "__MSG_extensionDescription__",
+  "homepage_url": "https://github.com/Br0tcraft/SupersetForScratch",
+  "default_locale": "en",
+  "permissions": ["storage"],
+  "action": { "default_title": "Superset For Scratch", "default_popup": "popup/popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://scratch.mit.edu/projects/*", "https://turbowarp.org/*"],
+      "js": ["content/bootstrap.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/*"],
+      "matches": ["https://scratch.mit.edu/*", "https://turbowarp.org/*"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "{d6b2ed52-1fe9-4e37-a7e2-1dfd5dcde2b6}", "strict_min_version": "128.0" }
+  }
+}
